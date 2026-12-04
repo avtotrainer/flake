@@ -26,15 +26,6 @@ in
     extraPython3Packages = ps: [ ps.pynvim ];
   };
 
-  xdg.configFile."nvim" = {
-    source =
-      if devMode
-      then config.lib.file.mkOutOfStoreSymlink nvchadDevPath
-      else nvchadPinned;
-
-    recursive = true;
-    force = true;
-  };
 
   home.packages = with pkgs; [
     git
@@ -62,7 +53,7 @@ in
 
     shellcheck
     shfmt
-    nodePackages.bash-language-server
+    bash-language-server
 
     python312
     ruff
@@ -70,11 +61,11 @@ in
     pyright
 
     nodejs_22
-    nodePackages.typescript-language-server
-    nodePackages.vscode-langservers-extracted
-    nodePackages.prettier
+    typescript-language-server
+    vscode-langservers-extracted
+    prettier
     prettierd
-    nodePackages.yaml-language-server
+    yaml-language-server
     taplo
 
     go

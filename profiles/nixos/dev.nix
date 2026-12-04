@@ -7,7 +7,7 @@ let
 in
 {
   environment.systemPackages = with pkgs; [
-    nodejs_20
+    nodejs_22
     go
     gh
     zoxide
