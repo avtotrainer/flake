@@ -8,7 +8,6 @@
     loader.efi.canTouchEfiVariables = true;
     loader.timeout = 0;
 
-    initrd.verbose = false;
     consoleLogLevel = 0;
 
     kernelParams = [
