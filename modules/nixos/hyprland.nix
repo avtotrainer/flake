@@ -40,159 +40,131 @@
 
   #############################################
   # HYPRLAND CONFIG (SYSTEM LAYER)
+  # Hyprland >= 0.57: მხოლოდ Lua (hyprland.conf აღარ იკითხება)
   #############################################
-  environment.etc."xdg/hypr/hyprland.conf".text = ''
-#############################################
-# HYPRLAND CONFIG — FINAL / STABLE
-#############################################
+  environment.etc."xdg/hypr/hyprland.lua".text = ''
+-------------------------------------------------
+-- HYPRLAND CONFIG — Lua (0.57+)
+-- გადატანილია ძველი hyprland.conf-იდან 1:1
+-------------------------------------------------
 
-### ENVIRONMENT
-env = XDG_CURRENT_DESKTOP,Hyprland
-env = WLR_NO_HARDWARE_CURSORS,1
-env = LIBVA_DRIVER_NAME,iHD
-env = MOZ_ENABLE_WAYLAND,1
-env = QT_QPA_PLATFORM,wayland
-env = GDK_BACKEND,wayland
+---- ENVIRONMENT ----
+hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+hl.env("WLR_NO_HARDWARE_CURSORS", "1")
+hl.env("LIBVA_DRIVER_NAME", "iHD")
+hl.env("MOZ_ENABLE_WAYLAND", "1")
+hl.env("QT_QPA_PLATFORM", "wayland")
+hl.env("GDK_BACKEND", "wayland")
 
-#############################################
-# APPLICATION VARIABLES
-#############################################
-$terminal = alacritty
-$browser = google-chrome-stable
-$fileManager = thunar
-$menu = wofi --show drun
+---- APPLICATION VARIABLES ----
+local terminal    = "alacritty"
+local browser     = "google-chrome-stable"
+local fileManager = "thunar"
+local menu        = "wofi --show drun"
 
-#############################################
-# INPUT
-#############################################
-input {
-  kb_layout = us,ge-custom
-  kb_variant = ,
-  kb_options = grp:win_space_toggle
+---- MONITOR ----
+hl.monitor({
+    output   = "eDP-1",
+    mode     = "preferred",
+    position = "auto",
+    scale    = "1",
+})
 
-  follow_mouse = 1
-  repeat_delay = 300
-  repeat_rate  = 35
+---- OPTIONS ----
+hl.config({
+    input = {
+        kb_layout  = "us,ge-custom",
+        kb_variant = ",",
+        kb_options = "grp:win_space_toggle",
 
-  touchpad {
-    natural_scroll = true
-    tap-to-click = true
-    scroll_factor = 0.8
-  }
-}
+        follow_mouse = 1,
+        repeat_delay = 300,
+        repeat_rate  = 35,
 
-#############################################
-# GENERAL (PIXMAN-SAFE)
-#############################################
-general {
-  gaps_in = 4
-  gaps_out = 8
-  border_size = 2
-  allow_tearing = true
-  extend_border_grab_area = 0
-  hover_icon_on_border = true
-}
+        touchpad = {
+            natural_scroll   = true,
+            tap_to_click     = true,
+            scroll_factor    = 0.8,
+        },
+    },
 
-#############################################
-# DECORATION
-#############################################
-decoration {
-  rounding = 8
-  active_opacity = 1.0
-  inactive_opacity = 1.0
-}
+    general = {
+        gaps_in     = 4,
+        gaps_out    = 8,
+        border_size = 2,
+        allow_tearing           = true,
+        extend_border_grab_area = 0,
+        hover_icon_on_border    = true,
+    },
 
-#############################################
-# ANIMATIONS
-#############################################
-animations {
-  enabled = yes
-  animation = windows,   1, 5, default
-  animation = fade,      1, 3, default
-  animation = global,    1, 7, default
-  animation = windowsIn, 1, 6, default, popin
-  animation = fadeIn,    1, 6, default
-  animation = fadeOut,   1, 6, default
-}
+    decoration = {
+        rounding         = 8,
+        active_opacity   = 1.0,
+        inactive_opacity = 1.0,
+    },
 
-#############################################
-# LAYOUT
-#############################################
-dwindle {
-  preserve_split = true
-  force_split = 2
-}
+    animations = {
+        enabled = true,
+    },
 
-#############################################
-# MONITOR
-#############################################
-monitor = eDP-1,preferred,auto,1
+    dwindle = {
+        preserve_split = true,
+        force_split    = 2,
+    },
+})
 
-#############################################
-# BINDS
-#############################################
-bind = SUPER, RETURN, exec, $terminal
-bind = SUPER, B,      exec, $browser
-bind = SUPER, F,      exec, $fileManager
-bind = SUPER, R,      exec, $menu
+---- ANIMATIONS ----
+hl.animation({ leaf = "windows",   enabled = true, speed = 5, bezier = "default" })
+hl.animation({ leaf = "fade",      enabled = true, speed = 3, bezier = "default" })
+hl.animation({ leaf = "global",    enabled = true, speed = 7, bezier = "default" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 6, bezier = "default", style = "popin" })
+hl.animation({ leaf = "fadeIn",    enabled = true, speed = 6, bezier = "default" })
+hl.animation({ leaf = "fadeOut",   enabled = true, speed = 6, bezier = "default" })
 
-bind = SUPER, C, killactive
-bind = SUPER, V, togglefloating
-bind = SUPER SHIFT, Q, exec, uwsm stop
+---- BINDS ----
+local mod = "SUPER"
 
-bind = SUPER, H, movefocus, l
-bind = SUPER, L, movefocus, r
-bind = SUPER, K, movefocus, u
-bind = SUPER, J, movefocus, d
+hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd(terminal))
+hl.bind(mod .. " + B",      hl.dsp.exec_cmd(browser))
+hl.bind(mod .. " + F",      hl.dsp.exec_cmd(fileManager))
+hl.bind(mod .. " + R",      hl.dsp.exec_cmd(menu))
 
-#############################################
-# WORKSPACES
-#############################################
-bind = SUPER, 1, workspace, 1
-bind = SUPER, 2, workspace, 2
-bind = SUPER, 3, workspace, 3
-bind = SUPER, 4, workspace, 4
-bind = SUPER, 5, workspace, 5
-bind = SUPER, 6, workspace, 6
-bind = SUPER, 7, workspace, 7
-bind = SUPER, 8, workspace, 8
-bind = SUPER, 9, workspace, 9
-bind = SUPER, 0, workspace, 10
+hl.bind(mod .. " + C",         hl.dsp.window.close())
+hl.bind(mod .. " + V",         hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mod .. " + SHIFT + Q", hl.dsp.exec_cmd("uwsm stop"))
 
-bind = SUPER SHIFT, 1, movetoworkspace, 1
-bind = SUPER SHIFT, 2, movetoworkspace, 2
-bind = SUPER SHIFT, 3, movetoworkspace, 3
-bind = SUPER SHIFT, 4, movetoworkspace, 4
-bind = SUPER SHIFT, 5, movetoworkspace, 5
-bind = SUPER SHIFT, 6, movetoworkspace, 6
-bind = SUPER SHIFT, 7, movetoworkspace, 7
-bind = SUPER SHIFT, 8, movetoworkspace, 8
-bind = SUPER SHIFT, 9, movetoworkspace, 9
-bind = SUPER SHIFT, 0, movetoworkspace, 10
+hl.bind(mod .. " + H", hl.dsp.focus({ direction = "left" }))
+hl.bind(mod .. " + L", hl.dsp.focus({ direction = "right" }))
+hl.bind(mod .. " + K", hl.dsp.focus({ direction = "up" }))
+hl.bind(mod .. " + J", hl.dsp.focus({ direction = "down" }))
 
-#############################################
-# RESIZE MODE
-#############################################
-bind = SUPER SHIFT, R, submap, resize
+---- WORKSPACES ----
+for i = 1, 10 do
+    local key = i % 10 -- 10 -> კლავიში 0
+    hl.bind(mod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
+    hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+end
 
-submap = resize
-  bind = , left,  resizeactive, -20 0
-  bind = , right, resizeactive, 20 0
-  bind = , up,    resizeactive, 0 -20
-  bind = , down,  resizeactive, 0 20
-  bind = , escape, submap, reset
-submap = reset
+---- RESIZE MODE ----
+hl.bind(mod .. " + SHIFT + R", hl.dsp.submap("resize"))
 
-#############################################
-# AUTOSTART
-#############################################
-exec-once = hyprpaper
-exec-once = nm-applet
-exec-once = blueman-applet
-exec-once = systemctl --user restart wireplumber
+hl.define_submap("resize", function()
+    hl.bind("left",   hl.dsp.window.resize({ x = -20, y = 0,   relative = true }))
+    hl.bind("right",  hl.dsp.window.resize({ x = 20,  y = 0,   relative = true }))
+    hl.bind("up",     hl.dsp.window.resize({ x = 0,   y = -20, relative = true }))
+    hl.bind("down",   hl.dsp.window.resize({ x = 0,   y = 20,  relative = true }))
+    hl.bind("escape", hl.dsp.submap("reset"))
+end)
 
-exec-once = hyprctl dispatch exec "[workspace 2 silent"] $terminal
-exec-once = hyprctl dispatch exec "[workspace 1"] $browser
+---- AUTOSTART ----
+hl.on("hyprland.start", function()
+    hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("nm-applet")
+    hl.exec_cmd("blueman-applet")
+    hl.exec_cmd("systemctl --user restart wireplumber")
+
+    hl.exec_cmd(terminal, { workspace = "2 silent" })
+    hl.exec_cmd(browser,  { workspace = "1" })
+end)
 '';
 }
-
