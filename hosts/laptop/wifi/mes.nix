@@ -3,7 +3,6 @@
 {
   networking = {
     networkmanager.enable = true;
-    wireless.enable = lib.mkForce false;
   };
 
   environment.etc."NetworkManager/system-connections/MES.nmconnection" = {
