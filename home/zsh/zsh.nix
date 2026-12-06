@@ -18,8 +18,7 @@
     };
 
     initContent = ''
-      # ── direnv hook ──────────────────────────────
-      eval "$(direnv hook zsh)"
+      # direnv hook აქ არ იწერება — მას home/direnv/direnv.nix (programs.direnv) ამატებს
 
       # ── Powerlevel10k theme ──────────────────────
       source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme

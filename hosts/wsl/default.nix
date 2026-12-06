@@ -34,12 +34,6 @@
   users.users.avto.initialPassword = "2";
 
   # ----------------------------------------
-  # direnv + nix-direnv (system-level)
-  # ----------------------------------------
-  programs.direnv.enable = true;
-  programs.direnv.nix-direnv.enable = true;
-
-  # ----------------------------------------
   # Minimal CLI + Neovim deps (system-level)
   # ----------------------------------------
   environment.systemPackages = with pkgs; [
