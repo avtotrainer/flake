@@ -65,7 +65,7 @@ cyan = "#8ec07c"; white = "#d5c4a1";
 
 
 bright = {
-black = "#484442"; red = "#fb4934"; green = "#b8bb26";
+black = "#928374"; red = "#fb4934"; green = "#b8bb26";   # black: base46-ის #484442 ზედმეტად ჩამქრალია → gruvbox gray
 yellow = "#fabd2f"; blue = "#83a598"; magenta = "#d3869b";
 cyan = "#8ec07c"; white = "#fbf1c7";
 };
