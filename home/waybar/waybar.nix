@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 
 {
   # ─────────────────────────────────────────────
@@ -29,14 +29,6 @@
     executable = true;
   };
 
-  xdg.configFile."waybar/scripts/wifi-menu.sh" = {
-    source = ./scripts/wifi-menu.sh;
-    executable = true;
-  };
-
-  # wifi-menu.sh-ს სჭირდება (Wayland მხარდაჭერა rofi-ში უკვე ჩაშენებულია)
-  home.packages = [ pkgs.rofi ];
-
   programs.waybar = {
     enable = true;
 
@@ -60,7 +52,6 @@
         modules-right = [
           "cpu"
           "memory"
-          "network"
           "custom/separator"
           "pulseaudio"
           "custom/separator"
@@ -84,21 +75,8 @@
         };
 
         memory = {
-          format = " {used}/{total}MB";
+          format = " {used:0.2f}/{total:0.2f}GB";
           interval = 2;
-        };
-
-        network = {
-          format-wifi = "";
-          format-ethernet = "";
-          format-disabled = "✈";
-          format-disconnected = "";
-          tooltip = true;
-
-          tooltip-format-wifi = "SSID: {essid}\nSignal: {signalStrength}%";
-          tooltip-format-ethernet = "IP: {ipaddr}";
-
-          on-click = "~/.config/waybar/scripts/wifi-menu.sh";
         };
 
         "custom/separator" = {

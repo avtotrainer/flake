@@ -35,6 +35,7 @@
   #############################################
   environment.systemPackages = with pkgs; [
     bibata-cursors
+    rofi   # launcher: menu = "rofi -show drun" (mod + R)
   ];
 
   environment.sessionVariables = {
