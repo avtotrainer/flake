@@ -9,8 +9,8 @@ let
 
   nvchadPinned = pkgs.fetchgit {
     url = "https://github.com/avtotrainer/nvchad-2.5-config.git";
-    rev = "8bd8093ff074f6d5c0d0b80f9def22e0e30da95d";
-    hash = "sha256-PIB+g3K1RIdv+DhZPhjrBfr9nNW1Dp8AwUOx1rX1wIc=";
+    rev = "edc8aefa2b1f9dd0660698dfdf58dc69b632607d";
+    hash = "sha256-ZYGJIzltrgUJViwh1HPUZpRNWu4T5ncaxG+T8mEtg34=";
   };
 in
 {
