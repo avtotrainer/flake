@@ -31,7 +31,6 @@
 
   home.packages = with pkgs; [
     zsh-powerlevel10k
-    zoxide
   ];
 
   home.file.".p10k.zsh".source = ./p10k.zsh;

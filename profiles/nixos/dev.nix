@@ -10,7 +10,6 @@ in
     nodejs_22
     go
     gh
-    zoxide
   ]
   # GUI — ლეპტოპზე დარჩეს System Layer-ში, WSL-ზე არ გვჭირდება (Windows-ში გაქვს).
   ++ lib.optionals (!isWsl) [
