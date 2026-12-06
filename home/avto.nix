@@ -29,6 +29,7 @@ in
       ./config/config.nix
       ./alacritty/alacritty.nix
       ./rofi/rofi.nix
+      ./gtk/gtk.nix
       ./waybar/waybar.nix
     ];
 
@@ -48,15 +49,6 @@ in
 
   # ლეპტოპზე ჩართული
   programs.waybar.enable = lib.mkIf (!isWSL) true;
-
-  gtk = lib.mkIf (!isWSL) {
-    enable = true;
-    cursorTheme = {
-      name = "Bibata-Modern-Ice";
-      size = 24;
-      package = pkgs.bibata-cursors;
-    };
-  };
 
   home.stateVersion = "25.11";
 }

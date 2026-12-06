@@ -20,10 +20,9 @@ in
   programs.rofi = {
     enable = true;
 
-    # rofi-ს ფორმატი: "Family Size"
-    font = "${a.font.normal.family} ${toString (builtins.floor a.font.size)}";
-
-    extraConfig = {
+    settings = {
+      # rofi-ს ფორმატი: "Family Size"
+      font = "${a.font.normal.family} ${toString (builtins.floor a.font.size)}";
       show-icons = true;
       drun-display-format = "{name}";
     };

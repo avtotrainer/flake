@@ -1,5 +1,38 @@
 { config, ... }:
 
+let
+  # tray მენიუები (nm-applet, blueman) — ფერები და შრიფტი alacritty-იდან, rofi-ს მსგავსად
+  a = config.programs.alacritty.settings;
+  c = a.colors;
+  trayMenuCss = ''
+
+    /* ── tray მენიუები: გენერირებულია waybar.nix-ში alacritty-ის settings-იდან ── */
+    menu {
+      background-color: alpha(${c.primary.background}, ${toString a.window.opacity});
+      color: ${c.primary.foreground};
+      font-family: "${a.font.normal.family}";
+      font-size: 14px;
+      border: 2px solid ${c.normal.blue};
+      border-radius: 6px;
+      padding: 6px;
+    }
+    menu menuitem {
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    menu menuitem:hover {
+      background-color: ${c.selection.background};
+    }
+    menu menuitem:disabled {
+      color: ${c.bright.black};
+    }
+    menu separator {
+      background-color: ${c.normal.black};
+      min-height: 1px;
+      margin: 4px 0;
+    }
+  '';
+in
 {
   # ─────────────────────────────────────────────
   # Waybar scripts (source of truth)
@@ -32,8 +65,8 @@
   programs.waybar = {
     enable = true;
 
-     # ⬅️ აქ არის მთავარი ფიქსი
-    style = ./style.css;
+    # style.css + tray მენიუების გენერირებული სტილი
+    style = builtins.readFile ./style.css + trayMenuCss;
 
     settings = {
       mainBar = {
