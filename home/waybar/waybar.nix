@@ -29,6 +29,11 @@
     executable = true;
   };
 
+  xdg.configFile."waybar/scripts/wifi-menu.sh" = {
+    source = ./scripts/wifi-menu.sh;
+    executable = true;
+  };
+
   programs.waybar = {
     enable = true;
 
