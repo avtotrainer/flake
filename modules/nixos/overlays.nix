@@ -16,6 +16,10 @@
         postPatch = (old.postPatch or "") + ''
           substituteInPlace blueman/main/indicators/StatusNotifierItem.py \
             --replace-fail "ItemIsMenu = False" "ItemIsMenu = True"
+
+          # Devices (blueman-manager): Escape-ით დახურვა, როგორც blueman-services-ს უკვე აქვს
+          substituteInPlace blueman/main/Manager.py \
+            --replace-fail '["<Ctrl>q", "<Ctrl>w"]' '["<Ctrl>q", "<Ctrl>w", "Escape"]'
         '';
       });
     })
