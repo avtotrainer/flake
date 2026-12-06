@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 # GTK თემა — nm-applet-ის დიალოგები, nm-connection-editor, blueman, thunar...
 # Catppuccin Mocha = იგივე პალიტრა, რაც alacritty-ში (#1e1e2e / #cdd6f4),
@@ -11,6 +11,13 @@
     theme = {
       name = "Catppuccin-GTK-Blue-Dark";
       package = pkgs.magnetic-catppuccin-gtk.override { accent = [ "blue" ]; };
+    };
+
+    # შრიფტის ოჯახი alacritty-იდან (ერთი წყარო). ზომა GUI-სთვის ცალკეა:
+    # ტერმინალის 14.25pt მენიუებსა და დიალოგებში ზედმეტად დიდია.
+    font = {
+      name = config.programs.alacritty.settings.font.normal.family;
+      size = 11;
     };
 
     cursorTheme = {
