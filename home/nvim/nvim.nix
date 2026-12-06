@@ -50,6 +50,7 @@ in
     fzf
 
     gcc
+    tree-sitter   # nvim-treesitter (main): parser-ებს tree-sitter CLI + gcc აწყობს
     cmake
     pkg-config
 

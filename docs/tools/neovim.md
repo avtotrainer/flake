@@ -63,4 +63,5 @@ rm -rf ~/.local/share/nvim/nvchad/base46     # შემდეგ გაშვ�
 | `M.ui.theme = "…"` არ მოქმედებს | NvChad v2.5-ში `theme`/`transparency`/`hl_override` გადავიდა `M.base46`-ში; `M.ui.theme` ჩუმად იგნორირდება | `M.base46 = { theme = …, transparency = …, hl_override = … }` |
 | თემა შეიცვალა, ფერები ძველია | base46 ქეში (`~/.local/share/nvim/nvchad/base46`) ძველია | ქეშის წაშლა ან nvim-ში `:lua require("base46").load_all_highlights()` |
 | Copilot NixOS-ზე: server არ ეშვება | copilot.lua-ს ჩამოტვირთული native binary NixOS-ზე ვერ ეშვება (dynamic linker) | `copilot-language-server` `home.packages`-ში |
+| `tree-sitter CLI not found` | nvim-treesitter-ის main ბრენჩი parser-ებს `tree-sitter build`-ით აწყობს (ძველი master თავად აწყობდა) | `tree-sitter` + `gcc` `home.packages`-ში |
 | Mason Linux-ზე | NixOS-ზე Mason-ის binary-ები ხშირად არ ეშვება (dynamic linker) | ხელსაწყოები `home.packages`-ში |
