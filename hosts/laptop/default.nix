@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware.nix
+    ./hardware-ideapad.nix
     ./wallpaper.nix
     ./hostname.nix
     ./wifi/mes.nix

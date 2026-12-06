@@ -22,8 +22,7 @@
     plymouth.enable = true;
     plymouth.theme = "spinner";
 
-    kernelModules = [ "btusb" ];
-    extraModprobeConfig = "options ideapad_laptop bluetooth=1";
+    # btusb / ideapad_laptop — ტექნიკაა, არა boot-ის ქცევა: hosts/laptop/hardware.nix
   };
 }
 
