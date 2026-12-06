@@ -17,6 +17,7 @@
     ../../modules/nixos/graphics-intel.nix
     ../../modules/nixos/fonts.nix
     ../../modules/nixos/hyprland.nix
+    ../../modules/nixos/sudo-askpass.nix
     ../../modules/nixos/ssh.nix
     ../../modules/nixos/ssl.nix
     ../../modules/nixos/gnupg.nix
