@@ -42,7 +42,7 @@ imports = [
 
 ## საჭირო პაკეტები
 
-* `swww` — Wayland wallpaper backend
+* `awww` — Wayland wallpaper backend
 * `wget` — სურათის ჩამოტვირთვა
 * `coreutils` — საბაზისო იუნიქს ინსტრუმენტები
 
@@ -59,7 +59,7 @@ imports = [
 
 {
   environment.systemPackages = with pkgs; [
-    swww
+    awww
     wget
     coreutils
   ];
@@ -84,7 +84,7 @@ imports = [
           SIZE=$(${pkgs.coreutils}/bin/stat -c%s /tmp/wall.jpg || echo 0)
 
           if [ "$SIZE" -gt 50000 ]; then
-            ${pkgs.swww}/bin/swww img /tmp/wall.jpg \
+            ${pkgs.awww}/bin/awww img /tmp/wall.jpg \
               --transition-type grow \
               --transition-step 60 >> "$LOG" 2>&1
           fi

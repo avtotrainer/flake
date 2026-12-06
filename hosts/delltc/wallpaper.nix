@@ -3,7 +3,7 @@
 {
   # საჭირო პაკეტები
   environment.systemPackages = with pkgs; [
-    swww
+    awww
     wget
     coreutils
   ];
@@ -31,7 +31,7 @@
           echo "[$(date)] size=$SIZE" >> "$LOG"
 
           if [ "$SIZE" -gt 50000 ]; then
-            ${pkgs.swww}/bin/swww img /tmp/wall.jpg \
+            ${pkgs.awww}/bin/awww img /tmp/wall.jpg \
               --transition-type grow \
               --transition-step 60 >> "$LOG" 2>&1
             echo "[$(date)] applied" >> "$LOG"
