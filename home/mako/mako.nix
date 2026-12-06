@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 # mako — notification daemon (org.freedesktop.Notifications).
 # მის გარეშე Chrome და სხვები შეტყობინებებს ჩვეულებრივ ფანჯრებად ხსნიან,
@@ -11,6 +11,9 @@ let
   c = a.colors;
 in
 {
+  # notify-send — შეტყობინების გაგზავნა ტერმინალიდან/სკრიპტებიდან
+  home.packages = [ pkgs.libnotify ];
+
   services.mako = {
     enable = true;
 
