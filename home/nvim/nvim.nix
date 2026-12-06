@@ -9,8 +9,8 @@ let
 
   nvchadPinned = pkgs.fetchgit {
     url = "https://github.com/avtotrainer/nvchad-2.5-config.git";
-    rev = "5cab1149242dbf9b0f9e43545e3329f80252fe9c";
-    hash = "sha256-QwV9SMx3KcLdesEYCiP9tNPXnE+E1GlEfuLztpo01LY=";
+    rev = "f7a9ac858634e23dff40374e367b98b6b78d3657";
+    hash = "sha256-AZ0s1s40CrR9jCQaULgbxd518nQmxRy/QhcF+pHOap8=";
   };
 in
 {
@@ -32,7 +32,7 @@ in
     sideloadInitLua = true;
   };
 
-  # NvChad კონფიგი (avtotrainer/nvchad-2.5-config, ბრენჩი windows — Linux/Windows საერთო).
+  # NvChad კონფიგი (avtotrainer/nvchad-2.5-config, ბრენჩი main — Linux/Windows საერთო).
   # მთელი დირექტორია ერთი symlink-ით, recursive-ის გარეშე: recursive = true HM-ს
   # dev რეპოს ფაილებს /nix/store-ის symlink-ებით ანაცვლებინებდა.
   xdg.configFile."nvim".source =

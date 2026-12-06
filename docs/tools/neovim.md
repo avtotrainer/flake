@@ -9,7 +9,7 @@ NvChad ბუნებით **არადეკლარატიულია*
 | რა | ვინ | სად |
 |---|---|---|
 | nvim, LSP-ები, formatter-ები, linter-ები, ripgrep/fd | **Nix** (User Layer) | `home/nvim/nvim.nix` |
-| NvChad კონფიგი | **git** | `avtotrainer/nvchad-2.5-config`, ბრენჩი `windows` (Linux + Windows საერთო) → `~/Projects/nvchad-2.5-config` |
+| NvChad კონფიგი | **git** | `avtotrainer/nvchad-2.5-config`, ბრენჩი `main` (Linux + Windows საერთო) → `~/Projects/nvchad-2.5-config` |
 | პლაგინების ვერსიები | **`lazy-lock.json`** git-ში | იგივე რეპო; ახალ მანქანაზე `:Lazy restore` |
 | ფერების თემა | `chadrc.lua` → `M.base46` | სისტემის პალიტრა (`home/alacritty/alacritty.nix`), იხ. `docs/desktop/theming.md` |
 
@@ -32,14 +32,14 @@ xdg.configFile."nvim".source =
 
 - `mkOutOfStoreSymlink` — symlink პირდაპირ dev რეპოზე, store-ის გავლით არა: კონფიგი ჩაწერადია, ცვლილება rebuild-ის გარეშე ჩანს.
 - `sideloadInitLua` — HM provider-ების (`node`/`python3`/`ruby`) init-ს wrapper-ის `--cmd`-ით ტვირთავს, ამიტომ `~/.config/nvim/init.lua` NvChad-ისაა.
-- host-ზე, სადაც `~/Projects/nvchad-2.5-config` არ არის (delltc, wsl), symlink ცარიელ ადგილზე მიუთითებს — nvim NvChad-ის გარეშე იხსნება. იქ ჯერ `git clone -b windows …`.
+- host-ზე, სადაც `~/Projects/nvchad-2.5-config` არ არის (delltc, wsl), symlink ცარიელ ადგილზე მიუთითებს — nvim NvChad-ის გარეშე იხსნება. იქ ჯერ `git clone …`.
 
 ---
 
 ## 3. ახალ მანქანაზე / განახლება
 
 ```bash
-git clone -b windows git@github.com:avtotrainer/nvchad-2.5-config.git ~/Projects/nvchad-2.5-config
+git clone git@github.com:avtotrainer/nvchad-2.5-config.git ~/Projects/nvchad-2.5-config
 sudo nixos-rebuild switch --flake .#laptop
 nvim                       # პირველ გაშვებაზე lazy პლაგინებს აყენებს
 :Lazy restore              # ვერსიები ზუსტად lazy-lock.json-იდან
