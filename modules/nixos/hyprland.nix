@@ -188,7 +188,8 @@ end)
 
 ---- AUTOSTART ----
 hl.on("hyprland.start", function()
-    hl.exec_cmd("blueman-applet")
+    -- blueman-applet აქ არ ეშვება: services.blueman-ის XDG autostart-ს UWSM უშვებს
+    -- (app-blueman@autostart.service). აქაც რომ ეწეროს, ორჯერ გაეშვება.
     hl.exec_cmd("systemctl --user restart wireplumber")
 
     hl.exec_cmd(terminal, { workspace = "2 silent" })

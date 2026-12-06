@@ -57,7 +57,7 @@ grep -n "ItemIsMenu =" $p/lib/python*/site-packages/blueman/main/indicators/Stat
 grep -n "set_accels_for_action" $p/lib/python*/site-packages/blueman/main/Manager.py
 
 # rebuild-ის შემდეგ — applet თავიდან
-pkill blueman-applet; blueman-applet >/dev/null 2>&1 & disown
+systemctl --user restart app-blueman@autostart.service
 
 # ფანჯრის class და float მდგომარეობა
 hyprctl clients | grep -A6 blueman

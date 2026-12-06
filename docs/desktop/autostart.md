@@ -26,7 +26,6 @@ hl.window_rule({
 
 ---- AUTOSTART ----
 hl.on("hyprland.start", function()
-    hl.exec_cmd("blueman-applet")
     hl.exec_cmd("systemctl --user restart wireplumber")
 
     hl.exec_cmd(terminal, { workspace = "2 silent" })
@@ -42,6 +41,12 @@ end)
 - `~` აქ მუშაობს, რადგან `exec_cmd` ბრძანებას shell-ით უშვებს.
 
 nm-applet აქ **არ არის** — ის systemd user service-ით ეშვება (`programs.nm-applet.enable`), იხ. `docs/network/networkmanager.md`.
+
+blueman-applet-იც აქ **არ არის** — `services.blueman.enable` აყენებს `/etc/xdg/autostart/blueman.desktop`-ს, UWSM კი XDG autostart-ს systemd-ით უშვებს (`app-blueman@autostart.service`).
+
+| ტიპური შეცდომა | რატომ არასწორია | სწორი გზა |
+|---|---|---|
+| `hl.exec_cmd("blueman-applet")` autostart-ში | XDG autostart ისედაც უშვებს → ორი გაშვება, მეორე ~1 წამში კვდება | autostart-ში არ ვწერთ; შემოწმება: `systemctl --user status app-blueman@autostart.service` |
 
 ---
 
