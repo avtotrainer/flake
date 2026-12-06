@@ -15,6 +15,7 @@ env.COLORTERM = "truecolor";
 
 window = {
 opacity = 0.8;
+padding = { x = 4; y = 4; };   # ტექსტი ჩარჩოს რომ არ ეკვროდეს
 dynamic_title = true;
 };
 
