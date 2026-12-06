@@ -20,8 +20,8 @@
     openFirewall = true;
   };
 
-  # Firewall — IPP/CUPS
-  networking.firewall.allowedTCPPorts = [ 631 ];
+  # Firewall: 631 არ იხსნება — ქსელურ პრინტერზე ბეჭდვისას ლეპტოპი თავად უკავშირდება
+  # პრინტერს. 631 მხოლოდ CUPS-ით პრინტერის სხვებისთვის გაზიარებას სჭირდება.
 
   # Declarative printer definition
   hardware.printers = {
