@@ -5,8 +5,8 @@
   # WSL hardware abstraction
   # ----------------------------------------
 
-  # WSL არ არის რეალური hardware
-  boot.isContainer = true;
+  # boot.isContainer აქ არ იწერება: NixOS-WSL kernel/initrd/bootloader-ს თავად გამორთავს.
+  # isContainer = true WSL-ზე udev-ს თიშავს და resolv.conf-ს "host"-ისგან ელის — ეს WSL-ისთვის არასწორია.
 
   # systemd cgroup v2 გამოიყენება დეფოლტად (არ ვეხებით)
   # systemd.enableUnifiedCgroupHierarchy — REMOVED (obsolete)
