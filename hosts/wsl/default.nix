@@ -47,8 +47,12 @@
     gcc
     gnumake
     unzip
-    nodejs
+    nodejs_22
+    go
     python3
+    # python3 = 3.12 (3.14 → `python3.14`). doc ამოღებულია: python312-ის დოკუმენტაცია
+    # nixpkgs-ში build-ზე ვარდება, NixOS კი systemPackages-ს doc-საც უყენებს.
+    (builtins.removeAttrs (lib.hiPrio python312) [ "doc" ])
   ];
 
   system.stateVersion = "25.11";

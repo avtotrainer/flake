@@ -141,7 +141,7 @@ Home Manager გამოიყენება როგორც:
 
 ---
 
-### home/user.nix
+### home/avto.nix (+ home/*/)
 
 აქ კონფიგურირდება:
 

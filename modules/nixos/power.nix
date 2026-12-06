@@ -14,9 +14,6 @@
     AllowHybridSleep = "no";
   };
 
-  services.logind.settings.Login = {
-    HandleLidSwitch = "poweroff";
-    HandlePowerKey = "poweroff";
-  };
+  # lid / power key (logind) — profiles/nixos/laptop.nix-შია, აქ არ მეორდება
 }
 

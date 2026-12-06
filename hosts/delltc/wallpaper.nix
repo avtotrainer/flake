@@ -65,7 +65,6 @@
     timerConfig = {
       OnBootSec = "2min";
       OnUnitActiveSec = "3min"; # ⬅️ აქ ცვლი ინტერვალს
-      Persistent = true;
     };
   };
 }

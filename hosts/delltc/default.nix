@@ -41,7 +41,7 @@
   networking.hostName = "delltc";
 
   # ----------------------------
-  # Networking (Laptop-specific)
+  # Networking (delltc)
   # ----------------------------
   networking.networkmanager.enable = true;
 
@@ -52,10 +52,13 @@
   boot.loader.timeout = lib.mkForce 3;
 
   # ----------------------------
-  # System packages (Laptop)
+  # System packages (delltc)
   # ----------------------------
   environment.systemPackages = with pkgs; [
     python314
+    # python3 = 3.12 (3.14 → `python3.14`). doc ამოღებულია: python312-ის დოკუმენტაცია
+    # nixpkgs-ში build-ზე ვარდება, NixOS კი systemPackages-ს doc-საც უყენებს.
+    (builtins.removeAttrs (lib.hiPrio python312) [ "doc" ])
     direnv
     gnumake
   ];

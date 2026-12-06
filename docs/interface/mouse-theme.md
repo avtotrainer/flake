@@ -94,7 +94,8 @@ Wayland გარემოში კურსორის თემა საბ
 - XCURSOR_THEME
 - XCURSOR_SIZE
 
-ეს ცვლადები განისაზღვრება Home Manager-ში, მომხმარებლის სესიის დონეზე.
+ეს ცვლადები განისაზღვრება System Layer-ში — `modules/nixos/hyprland.nix`-ის `environment.sessionVariables`-ით.
+Home Manager-ის `home.sessionVariables` აქ არ გამოდგება: ის მხოლოდ shell-ში იტვირთება, UWSM-ით გაშვებული Hyprland მას ვერ ხედავს.
 
 თუ ეს ნაბიჯი გამოტოვებულია, Hyprland შეიძლება კვლავ fallback კურსორზე დარჩეს.
 

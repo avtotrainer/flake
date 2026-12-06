@@ -14,8 +14,7 @@ in
     VISUAL = "nvim";
     NVIM_APPNAME = "nvim";
 
-    XCURSOR_THEME = "Bibata-Modern-Ice";
-    XCURSOR_SIZE = "24";
+    # XCURSOR_* აქ არ იწერება — კურსორი Desktop-ის ნაწილია: modules/nixos/hyprland.nix
   };
 
   imports =
@@ -34,8 +33,8 @@ in
       ./waybar/waybar.nix
     ];
 
+  # git — programs.git.enable აყენებს
   home.packages = with pkgs; [
-    git
     jq
     tree
     ripgrep
@@ -47,9 +46,6 @@ in
   ];
 
   programs.git.enable = true;
-
-  # ლეპტოპზე ჩართული
-  programs.waybar.enable = lib.mkIf (!isWSL) true;
 
   home.stateVersion = "25.11";
 }

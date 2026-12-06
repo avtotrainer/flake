@@ -100,7 +100,6 @@ imports = [
     timerConfig = {
       OnBootSec = "2min";
       OnUnitActiveSec = "30min";
-      Persistent = true;
     };
   };
 }

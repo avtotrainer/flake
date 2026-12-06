@@ -64,7 +64,7 @@ home/avto.nix
 
 ### 2.2 ფაილები, რომლებსაც არ ვეხებით
 
-- ❌ `home/home.nix`
+- ❌ `home/avto.nix`
 - ❌ `hosts/*`
 - ❌ `modules/nixos/*`
 - ❌ `flake.nix`
@@ -342,7 +342,7 @@ alacritty --version
 
 შენ ახლა გაქვს:
 
-- **ერთი წყარო სიმართლის** — `home/home.nix`
+- **ერთი წყარო სიმართლის** — `home/alacritty/alacritty.nix`
 - სრული დეკლარატიულობა
 - სრული rollback
 - zero manual drift

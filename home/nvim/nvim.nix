@@ -1,6 +1,8 @@
-{ pkgs, config, ... }:
+{ pkgs, config, lib, osConfig, ... }:
 
 let
+  isWSL = (osConfig ? wsl) && (osConfig.wsl.enable or false);
+
   devMode = true;
 
   nvchadDevPath = "${config.home.homeDirectory}/Projects/nvchad-2.5-config";
@@ -27,24 +29,17 @@ in
   };
 
 
+  # git, curl, gzip, gnutar, gnumake, python, nodejs, go — System Layer-შია (არ მეორდება)
   home.packages = with pkgs; [
-    git
-    curl
     unzip
-    gzip
-    gnutar
 
     ripgrep
     fd
     fzf
 
     gcc
-    gnumake
     cmake
     pkg-config
-
-    xclip
-    wl-clipboard
 
     nil
     lua-language-server
@@ -55,12 +50,10 @@ in
     shfmt
     bash-language-server
 
-    python312
     ruff
     black
     pyright
 
-    nodejs_22
     typescript-language-server
     vscode-langservers-extracted
     prettier
@@ -68,12 +61,15 @@ in
     yaml-language-server
     taplo
 
-    go
     gopls
     rustc
     cargo
     rust-analyzer
-
+  ]
+  # GUI/desktop — WSL-ზე არ გვჭირდება (clipboard Windows-ისაა, steam-run — GUI/FHS)
+  ++ lib.optionals (!isWSL) [
+    xclip
+    wl-clipboard
     steam-run
   ];
 }
