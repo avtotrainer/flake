@@ -26,7 +26,19 @@ in
     withRuby = true;
 
     extraPython3Packages = ps: [ ps.pynvim ];
+
+    # HM-ის init.lua (provider-ები) ~/.config/nvim-ში აღარ იწერება — wrapper-ის --cmd-ით
+    # იტვირთება. ასე ~/.config/nvim მთლიანად NvChad-ის კონფიგს ეკუთვნის.
+    sideloadInitLua = true;
   };
+
+  # NvChad კონფიგი (avtotrainer/nvchad-2.5-config, ბრენჩი windows — Linux/Windows საერთო).
+  # მთელი დირექტორია ერთი symlink-ით, recursive-ის გარეშე: recursive = true HM-ს
+  # dev რეპოს ფაილებს /nix/store-ის symlink-ებით ანაცვლებინებდა.
+  xdg.configFile."nvim".source =
+    if devMode
+    then config.lib.file.mkOutOfStoreSymlink nvchadDevPath
+    else nvchadPinned;
 
 
   # git, curl, gzip, gnutar, gnumake, python, nodejs, go — System Layer-შია (არ მეორდება)
@@ -65,6 +77,10 @@ in
     rustc
     cargo
     rust-analyzer
+
+    # Copilot (copilot.lua) — NixOS-ზე ჩამოტვირთული binary არ ეშვება; copilot.lua
+    # PATH-ში ამას პოულობს (lua/plugins/copilot.lua). unfree — allowUnfree base.nix-შია.
+    copilot-language-server
   ]
   # GUI/desktop — WSL-ზე არ გვჭირდება (clipboard Windows-ისაა, steam-run — GUI/FHS)
   ++ lib.optionals (!isWSL) [
