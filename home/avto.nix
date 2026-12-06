@@ -28,6 +28,7 @@ in
     ++ lib.optionals (!isWSL) [
       ./config/config.nix
       ./alacritty/alacritty.nix
+      ./rofi/rofi.nix
       ./waybar/waybar.nix
     ];
 
