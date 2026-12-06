@@ -4,6 +4,21 @@ let
   # tray მენიუები (nm-applet, blueman) — ფერები და შრიფტი alacritty-იდან, rofi-ს მსგავსად
   a = config.programs.alacritty.settings;
   c = a.colors;
+
+  # style.css-ის ფერის ცვლადები — ტერმინალის თემის შეცვლა ზოლსაც ცვლის
+  colorDefs = ''
+    @define-color bg      ${c.primary.background};
+    @define-color fg      ${c.primary.foreground};
+    @define-color sel     ${c.selection.background};
+    @define-color red     ${c.normal.red};
+    @define-color green   ${c.normal.green};
+    @define-color yellow  ${c.normal.yellow};
+    @define-color blue    ${c.normal.blue};
+    @define-color magenta ${c.normal.magenta};
+    @define-color cyan    ${c.normal.cyan};
+    @define-color bar_bg  alpha(${c.primary.background}, ${toString a.window.opacity});
+  '';
+
   trayMenuCss = ''
 
     /* ── tray მენიუები: გენერირებულია waybar.nix-ში alacritty-ის settings-იდან ── */
@@ -65,8 +80,8 @@ in
   programs.waybar = {
     enable = true;
 
-    # style.css + tray მენიუების გენერირებული სტილი
-    style = builtins.readFile ./style.css + trayMenuCss;
+    # ფერის ცვლადები + style.css + tray მენიუების გენერირებული სტილი
+    style = colorDefs + builtins.readFile ./style.css + trayMenuCss;
 
     settings = {
       mainBar = {

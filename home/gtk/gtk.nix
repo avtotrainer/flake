@@ -1,16 +1,15 @@
 { config, pkgs, ... }:
 
 # GTK თემა — nm-applet-ის დიალოგები, nm-connection-editor, blueman, thunar...
-# Catppuccin Mocha = იგივე პალიტრა, რაც alacritty-ში (#1e1e2e / #cdd6f4),
-# accent ლურჯი (#89b4fa) — როგორც rofi-სა და waybar-ის tray მენიუს ჩარჩო.
+# Gruvbox Dark — იგივე პალიტრა, რაც alacritty-ში (NvChad base46 gruvbox, #282828 / #d5c4a1).
 
 {
   gtk = {
     enable = true;
 
     theme = {
-      name = "Catppuccin-GTK-Blue-Dark";
-      package = pkgs.magnetic-catppuccin-gtk.override { accent = [ "blue" ]; };
+      name = "Gruvbox-Dark";
+      package = pkgs.gruvbox-gtk-theme.override { colorVariants = [ "dark" ]; };
     };
 
     # შრიფტის ოჯახი alacritty-იდან (ერთი წყარო). ზომა GUI-სთვის ცალკეა:

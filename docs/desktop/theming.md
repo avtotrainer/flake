@@ -1,6 +1,8 @@
 # ერთიანი სტილი — alacritty როგორც თემის წყარო
 
-მიზანი: launcher, tray მენიუები, GTK ფანჯრები და შეტყობინებები გამოიყურებოდეს **ისევე, როგორც ტერმინალი**. ფერები და შრიფტი ხელით არ მეორდება — ისინი იკითხება `config.programs.alacritty.settings`-იდან. ტერმინალის თემის შეცვლა ავტომატურად ცვლის rofi-ს, tray მენიუებს, mako-ს და GTK-ის შრიფტს.
+მიზანი: launcher, tray მენიუები, GTK ფანჯრები და შეტყობინებები გამოიყურებოდეს **ისევე, როგორც ტერმინალი**. ფერები და შრიფტი ხელით არ მეორდება — ისინი იკითხება `config.programs.alacritty.settings`-იდან. ტერმინალის თემის შეცვლა ავტომატურად ცვლის rofi-ს, waybar-ს (ზოლი + tray მენიუები), mako-ს და GTK-ის შრიფტს.
+
+მიმდინარე პალიტრა: **NvChad base46 `gruvbox`** (`base_16`; ANSI განაწილება = `base46/term.lua`), ანუ nvim და ტერმინალი ერთნაირად გამოიყურება.
 
 ---
 
@@ -9,10 +11,11 @@
 | კომპონენტი | ფაილი | ფენა | რას იღებს |
 |---|---|---|---|
 | rofi (launcher, `mod + R`) | `home/rofi/rofi.nix` | User | შრიფტი, ფონი + opacity, ტექსტი, მონიშვნა, ლურჯი ჩარჩო |
-| waybar tray მენიუები (nm-applet, blueman) | `home/waybar/waybar.nix` (`trayMenuCss`) | User | იგივე |
+| waybar ზოლი | `home/waybar/waybar.nix` (`colorDefs`) → `style.css` | User | `@define-color` ცვლადები: `@fg`, `@red`, `@bar_bg` … |
+| waybar tray მენიუები (nm-applet, blueman) | `home/waybar/waybar.nix` (`trayMenuCss`) | User | იგივე, რაც rofi |
 | mako (შეტყობინებები) | `home/mako/mako.nix` | User | შრიფტი, ფერები (გამჭვირვალობა `CC` ხელითაა) |
 | GTK აპები (nm-applet დიალოგები, blueman, thunar…) | `home/gtk/gtk.nix` | User | შრიფტის ოჯახი |
-| GTK თემა | `home/gtk/gtk.nix` | User | — `Catppuccin-GTK-Blue-Dark` (იგივე Mocha პალიტრა ხელით არჩეული) |
+| GTK თემა | `home/gtk/gtk.nix` | User | — `Gruvbox-Dark` (იგივე პალიტრა, ხელით არჩეული — თემის შეცვლისას აქაც შეცვალე) |
 
 ყველა ეს მოდული `home/avto.nix`-ში იმპორტდება მხოლოდ `!isWSL` შემთხვევაში (GUI არ არის WSL-ზე).
 
@@ -40,10 +43,12 @@ in
 
 ### waybar tray მენიუები — `home/waybar/waybar.nix`
 - tray ხატულაზე კლიკის მენიუს **waybar ხატავს** (dbusmenu → GTK3 menu), არა თავად applet. ამიტომ სტილი waybar-ის CSS-შია: `menu`, `menuitem`, `menuitem:hover`, `separator`.
-- `style = builtins.readFile ./style.css + trayMenuCss;` — სტატიკური CSS + გენერირებული ბლოკი.
+- `style = colorDefs + builtins.readFile ./style.css + trayMenuCss;` — ფერის ცვლადები + სტატიკური CSS + გენერირებული ბლოკი.
+- `style.css`-ში hex არ იწერება, მხოლოდ `@yellow`, `@fg` …; `colorDefs` მათ alacritty-იდან განსაზღვრავს.
+- `@define-color` მხოლოდ ფერს იღებს — opacity ცალკე ცვლადად არ გამოდის, ამიტომ `@bar_bg = alpha(bg, opacity)` პირდაპირ Nix-ში ითვლება.
 
 ### GTK — `home/gtk/gtk.nix`
-- `gtk.theme` = `magnetic-catppuccin-gtk.override { accent = [ "blue" ]; }`, სახელი `Catppuccin-GTK-Blue-Dark`.
+- `gtk.theme` = `gruvbox-gtk-theme.override { colorVariants = [ "dark" ]; }`, სახელი `Gruvbox-Dark` (სახელი პაკეტის `share/themes/`-ში ჩანს).
 - `gtk.font.name` alacritty-იდან, ზომა `11` — ტერმინალის 14.25pt GUI-ში ზედმეტად დიდია.
 - `gtk.gtk4.theme = null` + `dconf … color-scheme = "prefer-dark"` — GTK4/libadwaita თემას არ კითხულობს, მუქ რეჟიმს dconf-ით იღებს.
 - კურსორი (`Bibata-Modern-Ice`) აქ არის — GTK-ის ყველაფერი ერთ ფაილში.
@@ -115,6 +120,7 @@ pkill waybar; waybar >/dev/null 2>&1 & disown
 | შეცდომა | რატომ ხდება | სწორი გზა |
 |---|---|---|
 | ფერების ხელით კოპირება rofi/mako/CSS-ში | ტერმინალის თემის შეცვლისას ყველაფერი ცალ-ცალკე ფუჭდება | `config.programs.alacritty.settings`-იდან კითხვა |
+| `@define-color opacity 0.8` waybar CSS-ში | `@define-color` მხოლოდ ფერს იღებს — CSS არ იტვირთება | `@define-color bar_bg alpha(#282828, 0.8)` Nix-ში |
 | tray მენიუს სტილი nm-applet-ის GTK თემით | მენიუ waybar-ის პროცესშია, applet-ის არა | waybar-ის CSS: `menu`, `menuitem` |
 | შეტყობინებები ნახევარ ეკრანს იკავებს | notification daemon არ არის — Chrome საკუთარ ჩვეულებრივ ფანჯრებს ხსნის, Hyprland მათ tile-ავს | daemon (mako), არა window rule |
 | `notify-send: command not found` | `libnotify` არ არის დაყენებული | `home.packages = [ pkgs.libnotify ]` |

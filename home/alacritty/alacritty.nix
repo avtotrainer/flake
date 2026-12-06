@@ -49,23 +49,25 @@ keyboard.bindings = [
 ];
 
 
+# NvChad base46 "gruvbox" (base_16). ANSI განაწილება = base46/term.lua
+# (nvim-ის :terminal და alacritty ერთნაირად გამოიყურება).
 colors = {
-primary = { background = "#1e1e2e"; foreground = "#cdd6f4"; };
-cursor = { text = "#1e1e2e"; cursor = "#f5e0dc"; };
-selection = { text = "CellForeground"; background = "#45475a"; };
+primary = { background = "#282828"; foreground = "#d5c4a1"; };   # base00 / base05
+cursor = { text = "#282828"; cursor = "#d5c4a1"; };
+selection = { text = "CellForeground"; background = "#423e3c"; }; # base02
 
 
 normal = {
-black = "#45475a"; red = "#f38ba8"; green = "#a6e3a1";
-yellow = "#f9e2af"; blue = "#89b4fa"; magenta = "#f5c2e7";
-cyan = "#94e2d5"; white = "#bac2de";
+black = "#3c3836"; red = "#fb4934"; green = "#b8bb26";
+yellow = "#fabd2f"; blue = "#83a598"; magenta = "#d3869b";
+cyan = "#8ec07c"; white = "#d5c4a1";
 };
 
 
 bright = {
-black = "#585b70"; red = "#f38ba8"; green = "#a6e3a1";
-yellow = "#f9e2af"; blue = "#89b4fa"; magenta = "#f5c2e7";
-cyan = "#94e2d5"; white = "#a6adc8";
+black = "#484442"; red = "#fb4934"; green = "#b8bb26";
+yellow = "#fabd2f"; blue = "#83a598"; magenta = "#d3869b";
+cyan = "#8ec07c"; white = "#fbf1c7";
 };
 };
 };
