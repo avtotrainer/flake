@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
   # ─────────────────────────────────────────────
@@ -33,6 +33,9 @@
     source = ./scripts/wifi-menu.sh;
     executable = true;
   };
+
+  # wifi-menu.sh-ს სჭირდება (Wayland მხარდაჭერა rofi-ში უკვე ჩაშენებულია)
+  home.packages = [ pkgs.rofi ];
 
   programs.waybar = {
     enable = true;
