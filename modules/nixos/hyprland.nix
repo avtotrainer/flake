@@ -64,7 +64,7 @@ hl.env("GDK_BACKEND", "wayland")
 local terminal    = "alacritty"
 local browser     = "google-chrome-stable"
 local fileManager = "thunar"
-local menu        = "wofi --show drun"
+local menu        = "rofi -show drun"
 
 ---- MONITOR ----
 hl.monitor({
