@@ -30,6 +30,7 @@ in
       ./alacritty/alacritty.nix
       ./rofi/rofi.nix
       ./gtk/gtk.nix
+      ./mako/mako.nix
       ./waybar/waybar.nix
     ];
 

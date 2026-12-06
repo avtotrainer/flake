@@ -149,6 +149,24 @@ for i = 1, 10 do
     hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
+---- WINDOW RULES ----
+-- blueman: Devices / Local Services ჩვეულებრივი ფანჯრებია და tile-დება (ეკრანის ნახევარი).
+-- Adapters დიალოგია და თავისით float-დება — ესენიც იმავე სტილში: მცურავი, ცენტრში.
+hl.window_rule({
+    name   = "blueman-float",
+    match  = { class = "^(blueman-manager|blueman-services)$" },
+    float  = true,
+    center = true,
+    size   = "640 460",
+})
+
+-- mako (namespace "notifications"): შეტყობინებები ზემოდან ჩამოიშლება, ფარდასავით
+hl.layer_rule({
+    name      = "notifications-slide",
+    match     = { namespace = "^notifications$" },
+    animation = "slide top",
+})
+
 ---- RESIZE MODE ----
 hl.bind(mod .. " + SHIFT + R", hl.dsp.submap("resize"))
 
