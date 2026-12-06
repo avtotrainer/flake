@@ -7,36 +7,38 @@ in
   programs.ssh = lib.mkIf isLaptop {
     enable = true;
 
-    matchBlocks = {
-      "delltc-ts" = {
-        hostname = "100.115.119.72";
-        user = "avto";
-        identityFile = "~/.ssh/id_ed25519_din_recovery";
-        identitiesOnly = true;
+    # HM-ის ძველი ნაგულისხმევი მნიშვნელობები გამორთულია;
+    # საჭირო პარამეტრები ცხადად წერია settings."*"-ში
+    enableDefaultConfig = false;
 
-        extraOptions = {
-          PreferredAuthentications = "publickey";
-          PasswordAuthentication = "no";
-          KbdInteractiveAuthentication = "no";
-        };
+    # settings — OpenSSH-ის დირექტივების ორიგინალი სახელებით
+    settings = {
+      "delltc-ts" = {
+        HostName = "100.115.119.72";
+        User = "avto";
+        IdentityFile = "~/.ssh/id_ed25519_din_recovery";
+        IdentitiesOnly = true;
+        PreferredAuthentications = "publickey";
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
       };
 
       "delltc-lan" = {
-        hostname = "192.168.0.203";
-        user = "avto";
-        identityFile = "~/.ssh/id_ed25519_din_recovery";
-        identitiesOnly = true;
+        HostName = "192.168.0.203";
+        User = "avto";
+        IdentityFile = "~/.ssh/id_ed25519_din_recovery";
+        IdentitiesOnly = true;
       };
 
       "inu" = {
-      hostname = "130.61.116.60"; # რეალური IP მისამართი
-      user = "ubuntu";
-      identityFile = "~/.ssh/id_rsa"; # თქვენი SSH Key-ს მისამართი
+        HostName = "130.61.116.60"; # რეალური IP მისამართი
+        User = "ubuntu";
+        IdentityFile = "~/.ssh/id_rsa"; # თქვენი SSH Key-ს მისამართი
       };
-      
+
       "*" = {
-      serverAliveInterval = 30;
-      serverAliveCountMax = 3;
+        ServerAliveInterval = 30;
+        ServerAliveCountMax = 3;
       };
     };
   };
