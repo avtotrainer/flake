@@ -68,6 +68,8 @@
           "custom/separator"
           "custom/kbd"
           "custom/separator"
+          "tray"
+          "custom/separator"
           "custom/power"
         ];
 
@@ -125,6 +127,12 @@
           # მარჯვენა კლიკი → გადატვირთვა
 
           on-click-right = "~/.config/waybar/scripts/confirm-reboot.sh";
+        };
+
+        # nm-applet / blueman-applet ხატულები
+        tray = {
+          icon-size = 16;
+          spacing = 8;
         };
 
         pulseaudio = {

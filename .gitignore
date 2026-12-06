@@ -1,1 +1,4 @@
 result
+
+# root-only საიდუმლოებები (/etc/nixos -> ~/Flake), git-ში არასოდეს
+secrets/

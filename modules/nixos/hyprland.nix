@@ -21,6 +21,10 @@
   #############################################
   # HYPRLAND
   #############################################
+  # nm-applet: tray ხატულა + nm-connection-editor (enterprise/EAP ქსელებისთვის).
+  # systemd user service-ით ეშვება (graphical-session.target, UWSM), exec_cmd არ სჭირდება.
+  programs.nm-applet.enable = true;
+
   programs.hyprland = {
     enable = true;
     withUWSM = true;
@@ -158,7 +162,6 @@ end)
 
 ---- AUTOSTART ----
 hl.on("hyprland.start", function()
-    hl.exec_cmd("nm-applet")
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("systemctl --user restart wireplumber")
 
