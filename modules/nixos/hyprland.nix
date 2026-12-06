@@ -65,6 +65,7 @@ local terminal    = "alacritty"
 local browser     = "google-chrome-stable"
 local fileManager = "thunar"
 local menu        = "rofi -show drun"
+local claudeApp   = "google-chrome-stable '--profile-directory=Profile 12' --app-id=fmpnliohjhemenmnlpbfagaolkdacoja"
 
 ---- MONITOR ----
 hl.monitor({
@@ -160,6 +161,13 @@ hl.window_rule({
     size   = "640 460",
 })
 
+-- Claude (Chrome-ის აპი) ყოველთვის workspace 4-ზე
+hl.window_rule({
+    name      = "claude-app-ws4",
+    match     = { class = "^chrome-fmpnliohjhemenmnlpbfagaolkdacoja-.*$" },
+    workspace = "4 silent",
+})
+
 -- mako (namespace "notifications"): შეტყობინებები ზემოდან ჩამოიშლება, ფარდასავით
 hl.layer_rule({
     name      = "notifications-slide",
@@ -185,6 +193,13 @@ hl.on("hyprland.start", function()
 
     hl.exec_cmd(terminal, { workspace = "2 silent" })
     hl.exec_cmd(browser,  { workspace = "1" })
+
+    -- 3: Claude Code ტერმინალში (~/Flake). claude-დან გასვლის შემდეგ shell რჩება.
+    hl.exec_cmd(terminal .. " --working-directory ~/Flake -e zsh -ic 'claude; exec zsh'", { workspace = "3 silent" })
+
+    -- 4: Claude (Chrome-ის აპი, rofi-ში "Claude"). workspace-ს window rule ანიჭებს (იხ. WINDOW RULES):
+    -- Chrome ახალ ფანჯარას უკვე გაშვებულ პროცესს გადასცემს, ამიტომ exec_cmd-ის { workspace } აქ არ მუშაობს.
+    hl.exec_cmd(claudeApp)
 end)
 '';
 }
