@@ -47,7 +47,7 @@
   # Bootloader behavior
   # ----------------------------
   boot.loader.systemd-boot.configurationLimit = lib.mkForce 20;
-  boot.loader.timeout = lib.mkForce 3;
+  boot.loader.timeout = lib.mkForce 1;
 
   # ----------------------------
   # System packages (Laptop)
